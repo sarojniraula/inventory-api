@@ -10,7 +10,8 @@
   
   <ItemGroup>
     <EmbeddedResource Include="Migrations/SQL/AddOrganizationFunctions.sql" LogicalName="Migrations.Sql.AddOrganizationFunctions.sql" />
-      <EmbeddedResource Include="Migrations/SQL/AddProductFunctions.sql" LogicalName="Migrations.Sql.AddProductFunctions.sql" />
+    <EmbeddedResource Include="Migrations/SQL/AddProductFunctions.sql" LogicalName="Migrations.Sql.AddProductFunctions.sql" />
+    <EmbeddedResource Include="Migrations/SQL/AddStockLocationFunctions.sql" LogicalName="Migrations.Sql.AddStockLocationFunctions.sql" />
   </ItemGroup>
 
   <PropertyGroup>
