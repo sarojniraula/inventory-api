@@ -6,6 +6,8 @@ public class Reservation
 {
     public long Id { get; set; }
 
+    public long OrganizationId { get; set; }
+
     public long InventoryItemId { get; set; }
     public InventoryItem InventoryItem { get; set; } = null!;
 

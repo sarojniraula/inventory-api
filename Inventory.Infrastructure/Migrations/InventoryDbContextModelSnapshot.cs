@@ -30,6 +30,9 @@ namespace Inventory.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint");
 
@@ -44,9 +47,9 @@ namespace Inventory.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("StockLocationId");
+                    b.HasIndex("OrganizationId", "StockLocationId");
 
-                    b.HasIndex("ProductId", "StockLocationId")
+                    b.HasIndex("OrganizationId", "ProductId", "StockLocationId")
                         .IsUnique();
 
                     b.ToTable("InventoryItems", t =>
@@ -120,6 +123,9 @@ namespace Inventory.Infrastructure.Migrations
                     b.Property<long>("InventoryItemId")
                         .HasColumnType("bigint");
 
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
 
@@ -128,7 +134,7 @@ namespace Inventory.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("InventoryItemId");
+                    b.HasIndex("OrganizationId", "InventoryItemId");
 
                     b.ToTable("Reservations", t =>
                         {
@@ -153,23 +159,65 @@ namespace Inventory.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OrganizationId");
-
                     b.ToTable("StockLocations");
+                });
+
+            modelBuilder.Entity("Inventory.BusinessLayer.Entities.StockMovement", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("BalanceAfter")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("InventoryItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("QuantityChange")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId", "CreatedAt");
+
+                    b.HasIndex("OrganizationId", "InventoryItemId");
+
+                    b.ToTable("StockMovements", t =>
+                        {
+                            t.HasCheckConstraint("CK_StockMovement_BalanceAfter", "\"BalanceAfter\" >= 0");
+
+                            t.HasCheckConstraint("CK_StockMovement_QuantityChange", "\"QuantityChange\" <> 0");
+
+                            t.HasCheckConstraint("CK_StockMovement_Reason", "\"Reason\" IN (100, 200, 300, 400, 500, 600, 601, 700, 800, 900)");
+                        });
                 });
 
             modelBuilder.Entity("Inventory.BusinessLayer.Entities.InventoryItem", b =>
                 {
                     b.HasOne("Inventory.BusinessLayer.Entities.Product", "Product")
                         .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("OrganizationId", "ProductId")
+                        .HasPrincipalKey("OrganizationId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Inventory.BusinessLayer.Entities.StockLocation", "StockLocation")
                         .WithMany()
-                        .HasForeignKey("StockLocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("OrganizationId", "StockLocationId")
+                        .HasPrincipalKey("OrganizationId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
@@ -192,8 +240,9 @@ namespace Inventory.Infrastructure.Migrations
                 {
                     b.HasOne("Inventory.BusinessLayer.Entities.InventoryItem", "InventoryItem")
                         .WithMany()
-                        .HasForeignKey("InventoryItemId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasForeignKey("OrganizationId", "InventoryItemId")
+                        .HasPrincipalKey("OrganizationId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("InventoryItem");
@@ -208,6 +257,18 @@ namespace Inventory.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("Inventory.BusinessLayer.Entities.StockMovement", b =>
+                {
+                    b.HasOne("Inventory.BusinessLayer.Entities.InventoryItem", "InventoryItem")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId", "InventoryItemId")
+                        .HasPrincipalKey("OrganizationId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("InventoryItem");
                 });
 #pragma warning restore 612, 618
         }

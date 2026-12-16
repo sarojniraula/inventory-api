@@ -7,6 +7,8 @@ public class InventoryItem
     public long ProductId { get; set; }
     public Product Product { get; set; } = null!;
 
+    public long OrganizationId { get; set; }
+
     public long StockLocationId { get; set; }
     public StockLocation StockLocation { get; set; } = null!;
 
