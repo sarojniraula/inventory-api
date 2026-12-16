@@ -1,0 +1,7 @@
+<Project>
+    <PropertyGroup Condition="'$(DOTNET_RUNNING_IN_CONTAINER)' == 'true'">
+        <BaseIntermediateOutputPath>obj/docker/</BaseIntermediateOutputPath>
+        <BaseOutputPath>bin/docker/</BaseOutputPath>
+        <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    </PropertyGroup>
+</Project>

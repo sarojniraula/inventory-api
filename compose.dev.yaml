@@ -1,0 +1,42 @@
+services:
+  api:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    container_name: inventory-api-dev
+    working_dir: /src
+    volumes:
+      - .:/src
+    ports:
+      - "127.0.0.1:5153:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+    command: dotnet watch --project InventoryAPI/InventoryAPI.csproj run --no-launch-profile
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    container_name: inventory-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - inventory-data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    container_name: inventory-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+
+volumes:
+  inventory-data:
+  pgadmin-data:

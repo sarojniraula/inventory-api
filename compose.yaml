@@ -1,0 +1,6 @@
+services:
+  api:
+    build: .
+    container_name: inventory-api
+    ports:
+      - "127.0.0.1:5153:8080"

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Inventory.Authorization/Inventory.Authorization.csproj" />
+  <Project Path="Inventory.BusinessLayer/Inventory.BusinessLayer.csproj" />
+  <Project Path="Inventory.Infrastructure/Inventory.Infrastructure.csproj" />
+  <Project Path="Inventory.Tests/Inventory.Tests.csproj" />
+  <Project Path="InventoryAPI/InventoryAPI.csproj" />
+</Solution>
