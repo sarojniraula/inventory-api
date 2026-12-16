@@ -29,6 +29,16 @@ public static class DatabaseExtensions
         return results.Single();
     }
 
+    public static async Task<List<T>> QueryListAsync<T>(
+        this DbContext context,
+        string functionName,
+        params object[] parameters)
+        where T : class
+    {
+        return await QueryFunctionAsync<T>(
+            context, functionName, parameters);
+    }
+
     private static async Task<List<T>> QueryFunctionAsync<T>(
         DbContext context,
         string functionName,

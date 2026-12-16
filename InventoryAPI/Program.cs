@@ -22,6 +22,9 @@ builder.Services.AddScoped<IOrganizationService, OrganizationService>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
 
+builder.Services.AddScoped<IStockLocationRepository, StockLocationRepository>();
+builder.Services.AddScoped<IStockLocationService, StockLocationService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
