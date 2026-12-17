@@ -1,6 +1,6 @@
 using Inventory.BusinessLayer.Entities;
 
-namespace Inventory.BusinessLayer.Interfaces;
+namespace Inventory.BusinessLayer.Interfaces.Repositories;
 
 public interface IProductRepository
 {

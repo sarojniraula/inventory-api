@@ -1,6 +1,7 @@
 using Inventory.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-using Inventory.BusinessLayer.Interfaces;
+using Inventory.BusinessLayer.Interfaces.Repositories;
+using Inventory.BusinessLayer.Interfaces.Services;
 using Inventory.Infrastructure.Repositories;
 using Inventory.BusinessLayer.Services;
 
@@ -24,6 +25,9 @@ builder.Services.AddScoped<IProductService, ProductService>();
 
 builder.Services.AddScoped<IStockLocationRepository, StockLocationRepository>();
 builder.Services.AddScoped<IStockLocationService, StockLocationService>();
+
+builder.Services.AddScoped<IInventoryItemRepository, InventoryItemRepository>();
+builder.Services.AddScoped<IInventoryItemService, InventoryItemService>();
 
 var app = builder.Build();
 

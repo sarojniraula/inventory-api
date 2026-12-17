@@ -1,5 +1,6 @@
 using Inventory.BusinessLayer.Entities;
-using Inventory.BusinessLayer.Interfaces;
+using Inventory.BusinessLayer.Interfaces.Repositories;
+using Inventory.BusinessLayer.Interfaces.Services;
 
 namespace Inventory.BusinessLayer.Services;
 

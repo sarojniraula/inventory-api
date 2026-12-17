@@ -1,4 +1,4 @@
-using Inventory.BusinessLayer.Interfaces;
+using Inventory.BusinessLayer.Interfaces.Services;
 using Inventory.BusinessLayer.Entities;
 using InventoryAPI.Models.Requests;
 using InventoryAPI.Models.Responses;

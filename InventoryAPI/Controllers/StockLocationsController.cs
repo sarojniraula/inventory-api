@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Inventory.BusinessLayer.Entities;
-using Inventory.BusinessLayer.Interfaces;
+using Inventory.BusinessLayer.Interfaces.Services;
 using InventoryAPI.Models.Requests;
 using InventoryAPI.Models.Responses;
 
